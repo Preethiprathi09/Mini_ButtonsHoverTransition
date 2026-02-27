@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buttons+Hovering+Transition</title>
+    <style>
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background-color:rgb(61, 184, 224);
+            margin:0;
+            padding: 30px;
+        }
+
+        h1{
+            text-align: center;
+            color:darkblue;
+            margin-bottom: 40px;
+        }
+
+        h2{
+            color:darkblue;
+            margin-bottom: 15px;
+            margin-top: 50px;
+        }
+    
+        .section{
+            background:rgb(155, 222, 223);
+            padding:25px;
+            border-radius:15px;
+            box-shadow: 0px 4px 10px rgb(0, 0, 0, 15);
+            margin-bottom:40px;
+        }
+
+        .btn-box{
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn{
+            padding:12px 25px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            transition: 0.4s;
+            color:rgb(2, 42, 48)
+        }
+
+        .one{
+            background-color:rgb(255, 99, 132);
+        }
+        .one:hover{
+            background-color:rgb(255, 159, 64);
+            transform:scale(1.2);
+        }
+
+        .two{
+            background-color:rgb(255, 99, 132);
+        }
+        .two:hover{
+            background-color:rgb(255, 159, 64);
+            transform:translateY(-10px);
+            box-shadow: 0px 4px 10px rgb(0, 0, 0, 15);
+        }
+
+        .three{
+            background-color:rgb(239, 11, 60);
+        }
+        .three:hover{
+            background-color:rgb(120, 24, 88);
+            border-radius: 30px;
+            transform:scale(1.2);
+        }
+
+        .card{
+            width:320px;
+            background-color:#77a2bc;
+            padding:20px;
+            height:380px;
+            overflow: hidden;
+            border-radius:18px;
+            position: relative;
+            box-shadow:0px 5px 15px rgb(0, 0, 0, 0.2);
+            cursor:pointer;
+        
+        }
+
+
+        .card img{
+            width:100px;
+            height:100px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card:hover img{
+            transform: scale(1.15);
+        }
+
+        .info{
+            position:absolute;
+            bottom:-130px;
+            left:0;
+            width:100%;
+            background: white;
+            padding:15px;
+            transition:0.5s;
+         }
+
+         .card:hover .info{
+            bottom:0;
+         }
+
+         .info h3{
+            margin:0;
+         }
+
+         .info p{
+            font-size:13px;
+            color:gray;
+         }
+
+         .info button{
+            padding:8px 15px;
+            border:none;
+            background-color:rgb(239, 11, 60);
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+            transition:0.3s;
+         }
+
+         .info button:hover{
+            background-color:rgb(120, 24, 88);
+            transform:scale(1.05);
+         }
+
+         .nav-area{
+            background:#77a2bc;
+            padding:20px;
+            border-radius: 15px;
+         }
+
+         .nav a{
+            text-decoration:none;
+            color:white;
+            font-size: 18px;
+            position:relative;
+            padding:5px;
+         }
+
+         nav a::after{
+            content:'';
+            position:absolute;
+            left:0;
+            bottom:0;
+            width:0%;
+            height:3px;
+            background-color:rgb(239, 11, 60);
+            transition:0.4s;
+         }
+
+         nav a:hover::after{
+            width:100%;
+         }
+
+    </style>
+</head>
+<body>
+    <h1>Mini Projects</h1>
+    <br />
+    <div>
+    <h2>1.Hovering of buttons</h2>
+    <div class="btn-box">
+        <button class="btn one">Button 1</button>
+        <button class="btn two">Button 2</button>
+        <button class="btn three">Button 3</button>
+    </div>
+    </div>
+    <br/>
+    <div class="section">
+    <h2>2.Hover Card</h2>
+    <div class="card"> 
+        <img src="data:image/jpeg;base64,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" >
+        <div class="info">
+            <h3>Waterfalls</h3>
+            <p>This card shows a beautiful waterfall scene.</p>
+            <button class="btn">Learn More</button>
+        </div>
+
+    </div>
+    </div>
+    <br />
+    <div class="section">
+    <h2>3.Navigation Bar</h2>
+    <div class="nav-area">
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+
+    </div>
+    </div>
+</body>
+</html>
